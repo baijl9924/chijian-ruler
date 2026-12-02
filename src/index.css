@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-void: #090B0E;
+  --bg-chassis: #111419;
+  --bg-surface: #181C23;
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --ink-primary: #F8FAFC;
+  --ink-secondary: #CBD5E1;
+  --ink-muted: #94A3B8;
+  --laser-amber: #F59E0B;
+  --laser-emerald: #10B981;
+  --laser-crimson: #F43F5E;
+  --laser-cyan: #38BDF8;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-void);
+    color: var(--ink-primary);
+    font-family: 'HarmonyOS Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color-scheme: dark;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--laser-amber);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-mono-tech {
+  font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile instrument button press */
+.btn-press {
+  transition: transform 150ms var(--ease-out), background-color 150ms var(--ease-out),
+    border-color 150ms var(--ease-out), color 150ms var(--ease-out), opacity 150ms var(--ease-out);
+  will-change: transform;
+}
+
+.btn-press:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hover-surface:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.18);
+  }
+}
+
+/* Optical darkroom studio surround behind the calibrated canvas */
+.darkroom-grid {
+  background-color: var(--bg-void);
+  background-image: radial-gradient(circle at 50% 42%, #141922 0%, #090B0E 76%);
+}
+
+/* Bottom sheet / modal motion with @starting-style */
+.sheet-backdrop {
+  background-color: rgba(5, 7, 10, 0.72);
+  backdrop-filter: blur(8px);
+  opacity: 1;
+  transition: opacity 220ms var(--ease-out);
+}
+
+@starting-style {
+  .sheet-backdrop {
+    opacity: 0;
+  }
+}
+
+.sheet-panel {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+  transition: transform 280ms var(--ease-drawer), opacity 220ms var(--ease-out);
+  overscroll-behavior: contain;
+}
+
+@starting-style {
+  .sheet-panel {
+    transform: translateY(24px) scale(0.985);
+    opacity: 0;
+  }
+}
+
+/* Toast notification with @starting-style */
+.toast-shell {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+  transition: transform 220ms var(--ease-out), opacity 180ms var(--ease-out);
+}
+
+@starting-style {
+  .toast-shell {
+    transform: translateY(-10px) scale(0.96);
+    opacity: 0;
+  }
+}
+
+/* Subtle live telemetry dot pulse */
+@keyframes pulseBeacon {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+
+.beacon-dot {
+  animation: pulseBeacon 2.2s ease-in-out infinite;
+}
+
+/* Custom sleek dark scrollbar */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.25) transparent;
+}
+
+.scroll-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scroll-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scroll-thin::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.28);
+  border-radius: 9999px;
+}
+
+.scroll-thin::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(148, 163, 184, 0.45);
+}
+
+.safe-pb {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
