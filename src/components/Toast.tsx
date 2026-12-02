@@ -16,10 +16,10 @@ export const Toast: React.FC<ToastProps> = ({ toast }) => {
 
   const palette =
     toast.tone === 'success'
-      ? 'border-emerald-500/40 bg-[#0D1A15]/95 text-emerald-200'
+      ? 'bg-[#EAF5EF] text-[#0F5C3D]'
       : toast.tone === 'warn'
-        ? 'border-amber-500/45 bg-[#1E170B]/95 text-amber-200'
-        : 'border-white/15 bg-[#151922]/95 text-slate-100';
+        ? 'bg-[#FDF5E6] text-[#874B06]'
+        : 'bg-[#FFFFFF] text-[#151D26]';
 
   const Icon =
     toast.tone === 'success'
@@ -30,20 +30,20 @@ export const Toast: React.FC<ToastProps> = ({ toast }) => {
 
   const iconColor =
     toast.tone === 'success'
-      ? 'text-emerald-400'
+      ? 'text-[#147A52]'
       : toast.tone === 'warn'
-        ? 'text-amber-400'
-        : 'text-sky-400';
+        ? 'text-[#A85E08]'
+        : 'text-[#17324D]';
 
   return (
     <div
       role="status"
       aria-live="polite"
-      className="pointer-events-none fixed left-1/2 top-14 z-50 w-[min(92vw,420px)] -translate-x-1/2"
+      className="pointer-events-none fixed left-1/2 top-16 z-50 w-[min(92vw,440px)] -translate-x-1/2"
     >
       <div
         key={toast.id}
-        className={`toast-shell flex items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-xs font-medium shadow-2xl backdrop-blur-md ${palette}`}
+        className={`toast-shell flex items-center gap-2.5 rounded-xl px-4 py-2.5 text-xs font-medium shadow-[0_10px_28px_rgba(23,30,42,0.14)] ${palette}`}
       >
         <Icon className={`h-4 w-4 shrink-0 ${iconColor}`} aria-hidden="true" />
         <span className="leading-snug">{toast.text}</span>

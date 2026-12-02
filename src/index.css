@@ -2,19 +2,51 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('./assets/fonts/jetbrains-mono-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('./assets/fonts/jetbrains-mono-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
-  --bg-void: #090B0E;
-  --bg-chassis: #111419;
-  --bg-surface: #181C23;
-  --border-hairline: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16);
-  --ink-primary: #F8FAFC;
-  --ink-secondary: #CBD5E1;
-  --ink-muted: #94A3B8;
-  --laser-amber: #F59E0B;
-  --laser-emerald: #10B981;
-  --laser-crimson: #F43F5E;
-  --laser-cyan: #38BDF8;
+  /* Architectural Site-Acceptance Blueprint Palette (Cool Studio Stone + Prussian Navy) */
+  --ground-stone: #F4F6F9;
+  --surface-paper: #F9FAFC;
+  --surface-plate: #FFFFFF;
+  --surface-recessed: #E6EBF1;
+  --rail-prussian: #17324D;
+  --rail-prussian-hover: #204468;
+  --ink-primary: #151D26;
+  --ink-secondary: #4D5968;
+  --ink-muted: #596676;
+  --line-hairline: #D6DEE8;
+  --line-strong: #BCC7D6;
+
+  /* Semantic Architectural Drafting Inks */
+  --ink-safe: #147A52;
+  --tint-safe: #EAF5EF;
+  --border-safe: #B6DEC9;
+  --ink-warn: #A85E08;
+  --tint-warn: #FDF5E6;
+  --border-warn: #EBD1A0;
+  --ink-clash: #C23127;
+  --tint-clash: #FDEEEC;
+  --border-clash: #F1B9B4;
+  --ink-clearance: #1D5AE0;
+  --tint-clearance: #EDF3FF;
+
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
@@ -26,12 +58,36 @@
     height: 100%;
     margin: 0;
     padding: 0;
-    background-color: var(--bg-void);
+    background-color: var(--ground-stone);
     color: var(--ink-primary);
     font-family: 'HarmonyOS Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    color-scheme: dark;
+    color-scheme: light;
+    caret-color: var(--rail-prussian);
+  }
+
+  :where(:lang(zh), :lang(zh-CN), :lang(zh-Hans)) {
+    line-break: strict;
+    word-break: normal;
+    overflow-wrap: break-word;
+    font-kerning: normal;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: wrap;
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: rgba(23, 50, 77, 0.16);
+    color: var(--ink-primary);
   }
 
   button,
@@ -42,21 +98,26 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--laser-amber);
+    outline: 2px solid var(--rail-prussian);
     outline-offset: 2px;
   }
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-variant-numeric: tabular-nums;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-.font-mono-tech {
-  font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace;
-  font-variant-numeric: tabular-nums;
+/* Cool architectural blueprint light-table surround behind real warm room photos */
+.plate-stage {
+  background-color: #E6EBF1;
 }
 
-/* Tactile instrument button press */
+/* Tactile button press with explicit GPU properties (no transition: all) */
 .btn-press {
   transition: transform 150ms var(--ease-out), background-color 150ms var(--ease-out),
     border-color 150ms var(--ease-out), color 150ms var(--ease-out), opacity 150ms var(--ease-out);
@@ -64,28 +125,15 @@
 }
 
 .btn-press:active:not(:disabled) {
-  transform: scale(0.97);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .hover-surface:hover {
-    background-color: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.18);
-  }
-}
-
-/* Optical darkroom studio surround behind the calibrated canvas */
-.darkroom-grid {
-  background-color: var(--bg-void);
-  background-image: radial-gradient(circle at 50% 42%, #141922 0%, #090B0E 76%);
+  transform: scale(0.98);
 }
 
 /* Bottom sheet / modal motion with @starting-style */
 .sheet-backdrop {
-  background-color: rgba(5, 7, 10, 0.72);
-  backdrop-filter: blur(8px);
+  background-color: rgba(23, 28, 36, 0.44);
+  backdrop-filter: blur(4px);
   opacity: 1;
-  transition: opacity 220ms var(--ease-out);
+  transition: opacity 200ms var(--ease-out);
 }
 
 @starting-style {
@@ -97,52 +145,35 @@
 .sheet-panel {
   transform: translateY(0) scale(1);
   opacity: 1;
-  transition: transform 280ms var(--ease-drawer), opacity 220ms var(--ease-out);
+  transition: transform 260ms var(--ease-drawer), opacity 200ms var(--ease-out);
   overscroll-behavior: contain;
 }
 
 @starting-style {
   .sheet-panel {
-    transform: translateY(24px) scale(0.985);
+    transform: translateY(18px) scale(0.99);
     opacity: 0;
   }
 }
 
 /* Toast notification with @starting-style */
 .toast-shell {
-  transform: translateY(0) scale(1);
+  transform: translateY(0);
   opacity: 1;
-  transition: transform 220ms var(--ease-out), opacity 180ms var(--ease-out);
+  transition: transform 200ms var(--ease-out), opacity 160ms var(--ease-out);
 }
 
 @starting-style {
   .toast-shell {
-    transform: translateY(-10px) scale(0.96);
+    transform: translateY(-8px);
     opacity: 0;
   }
 }
 
-/* Subtle live telemetry dot pulse */
-@keyframes pulseBeacon {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.45;
-    transform: scale(0.82);
-  }
-}
-
-.beacon-dot {
-  animation: pulseBeacon 2.2s ease-in-out infinite;
-}
-
-/* Custom sleek dark scrollbar */
+/* Architectural hairline scrollbar */
 .scroll-thin {
   scrollbar-width: thin;
-  scrollbar-color: rgba(148, 163, 184, 0.25) transparent;
+  scrollbar-color: #BCC7D6 transparent;
 }
 
 .scroll-thin::-webkit-scrollbar {
@@ -155,12 +186,12 @@
 }
 
 .scroll-thin::-webkit-scrollbar-thumb {
-  background-color: rgba(148, 163, 184, 0.28);
+  background-color: #BCC7D6;
   border-radius: 9999px;
 }
 
 .scroll-thin::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(148, 163, 184, 0.45);
+  background-color: #596676;
 }
 
 .safe-pb {

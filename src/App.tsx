@@ -62,7 +62,7 @@ export default function App() {
   });
 
   const [mode, setMode] = useState<'fit' | 'calibrate'>('fit');
-  const [showGrid, setShowGrid] = useState<boolean>(true);
+  const [showGrid, setShowGrid] = useState<boolean>(false);
   const [showGhost, setShowGhost] = useState<boolean>(true);
 
   const [addSheetOpen, setAddSheetOpen] = useState(false);
@@ -277,7 +277,7 @@ export default function App() {
     } else if (ev.verdict === 'borderline') {
       notify('warn', `已找最佳避让位，但仍处于 ±${uncertaintyCm}cm 误差临界区，建议对比更窄款式`);
     } else {
-      notify('warn', '该尺寸在整面墙均无法完全避开障碍/边界，建议换更窄候选款！');
+      notify('warn', '该尺寸在整面墙均无法完全避开障碍或墙界，建议切换更窄候选款');
     }
   }, [
     activeProduct,
@@ -306,7 +306,7 @@ export default function App() {
         ...prev,
         ghostId: prev.ghostId === id ? null : id,
       }));
-      notify('info', '已切换同屏绿色叠影对比款，直观对比宽度与安全余量');
+      notify('info', '已切换同屏绿色叠影对照款');
     },
     [updateCurrentUiState, notify]
   );
@@ -346,7 +346,7 @@ export default function App() {
       }));
       setShowGhost(true);
       setMode('fit');
-      notify('success', `已将「${product.name}」放进实景画布，自动开启与上一款的叠影 PK`);
+      notify('success', `已将「${product.name}」加入实景画布并开启叠影 PK`);
     },
     [activeRoom.id, updateCurrentUiState, notify]
   );
@@ -376,7 +376,7 @@ export default function App() {
           kind: 'outlet',
           label: '标记 86 插座',
           xCm: Math.round(wallW * 0.72),
-          yCm: 35,
+          yCm: 32,
           widthCm: 8.6,
           heightCm: 8.6,
           severity: 'block',
@@ -388,7 +388,7 @@ export default function App() {
           label: '左侧内开门扇',
           xCm: 0,
           yCm: 0,
-          widthCm: 18,
+          widthCm: 16,
           heightCm: 205,
           depthIntrusionCm: 75,
           severity: 'block',
@@ -397,11 +397,11 @@ export default function App() {
         newObs = {
           id: `custom-obs-${Date.now()}`,
           kind: 'faucet',
-          label: '右侧水龙头/下水管',
-          xCm: Math.max(0, Math.round(wallW - 14)),
+          label: '右侧水阀与立管',
+          xCm: Math.max(0, Math.round(wallW - 12)),
           yCm: 0,
-          widthCm: 14,
-          heightCm: 110,
+          widthCm: 12,
+          heightCm: 65,
           severity: 'block',
         };
       }
@@ -410,7 +410,7 @@ export default function App() {
           r.id === activeRoom.id ? { ...r, obstacles: [...r.obstacles, newObs] } : r
         )
       );
-      notify('info', `已标记「${newObs.label}」，锁定标定后自动参与碰撞检测`);
+      notify('info', `已标记「${newObs.label}」，锁定标定后自动参与碰撞校验`);
     },
     [activeRoom.id, calibration.wallBounds.rightCm, notify]
   );
@@ -443,7 +443,7 @@ export default function App() {
           : r
       )
     );
-    notify('success', '已恢复样板间精确初始标定');
+    notify('success', '已恢复样板间精确标定');
   }, [activeRoom.id, notify]);
 
   const handleSelectRoom = useCallback((id: string) => {
@@ -471,13 +471,15 @@ export default function App() {
   );
 
   return (
-    <div className="flex h-[100dvh] w-screen flex-col overflow-hidden bg-[#090B0E] text-slate-100">
+    <div className="flex h-[100dvh] w-screen flex-col overflow-hidden bg-[#F4F6F9] text-[#151D26]">
       <Toast toast={toast} />
 
       <TopBar
+        rooms={rooms}
         activeRoom={activeRoom}
         proxyInfo={proxyInfo}
         hasCustomKey={Boolean(aiConfig.apiKey.trim())}
+        onSelectRoom={handleSelectRoom}
         onOpenRooms={() => setRoomSheetOpen(true)}
         onQuickUploadRoom={() => setRoomSheetOpen(true)}
       />
@@ -501,7 +503,7 @@ export default function App() {
             if (nextMode === 'fit') {
               notify(
                 'success',
-                `标定已锁定（可用墙宽 ${calibration.wallBounds.rightCm}cm，误差带 ±${uncertaintyCm}cm）`
+                `标定已锁定（可用净宽 ${calibration.wallBounds.rightCm}cm，误差带 ±${uncertaintyCm}cm）`
               );
             }
           }}
@@ -521,6 +523,7 @@ export default function App() {
           activeId={activeProduct.id}
           ghostId={currentUiState.ghostId}
           showGhost={showGhost}
+          mode={mode}
           evaluation={evaluation}
           wallWidthCm={calibration.wallBounds.rightCm}
           onSelectActive={handleSelectActive}
